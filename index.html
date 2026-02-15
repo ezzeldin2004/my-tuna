@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Forgive Me ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: white;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+/* كلام الخلفية */
+.bg-text {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0.08;
+  font-size: 25px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.container {
+  position: relative;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+h1 {
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+/* شكل القلب للصورة */
+.heart-img {
+  width: 280px;
+  height: 280px;
+  margin: auto;
+  clip-path: path("M 140 250 C 20 150, 0 70, 70 50 C 120 40, 140 80, 140 80 C 140 80, 160 40, 210 50 C 280 70, 260 150, 140 250 Z");
+  overflow: hidden;
+}
+
+.heart-img img {
+   width: 110%;
+  height: 110%;
+  object-fit: contain;
+}
+
+/* الأزرار */
+.buttons {
+  margin-top: 25px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  margin: 10px;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+#no {
+  background: gray;
+  color: white;
+  position: absolute;
+}
+
+/* القلوب الطايرة */
+.floating-heart {
+  position: absolute;
+  color: red;
+  font-size: 20px;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(0); opacity:1;}
+  100% {transform: translateY(-800px); opacity:0;}
+}
+</style>
+.heart-img {
+  width: 280px;
+  height: 280px;
+  margin: auto;
+  clip-path: path("M 140 250 C 20 150, 0 70, 70 50 C 120 40, 140 80, 140 80 C 140 80, 160 40, 210 50 C 280 70, 260 150, 140 250 Z");
+  overflow: hidden;
+}
+
+.heart-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+</head>
+
+<body>
+
+<div class="bg-text" id="bgText"></div>
+
+<div class="container">
+ <div class="heart-img">
+  <img src="your-photo.jpg">
+</div>
+
+  <h1>do u forgive me ya tuna????</h1>
+
+  <div class="buttons">
+    <button id="yes" onclick="alert('I knew it 😭❤️')">Yes</button>
+    <button id="no">No</button>
+  </div>
+</div>
+
+<script>
+/* زرار لا يهرب */
+const noBtn = document.getElementById("no");
+
+document.addEventListener("mousemove", function(e) {
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+
+  const rect = noBtn.getBoundingClientRect();
+  const distX = Math.abs(e.clientX - rect.left);
+  const distY = Math.abs(e.clientY - rect.top);
+
+  if (distX < 80 && distY < 50) {
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+});
+
+/* قلوب طايرة */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.innerHTML = "❤️";
+  heart.className = "floating-heart";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.top = "100vh";
+  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 5000);
+}, 300);
+
+const phrases = [
+  "I love you ya Tuna ❤️",
+  "Tuna & Koko forever 💕",
+  "Koko loves Tuna",
+  "Forgive me ya habibty",
+  "You are my whole life",
+  "My heart belongs to Tuna"
+];
+
+for (let i = 0; i < 50; i++) {
+  let text = document.createElement("div");
+  text.innerText = phrases[Math.floor(Math.random() * phrases.length)];
+
+  text.style.position = "absolute";
+  text.style.left = Math.random() * 100 + "vw";
+  text.style.top = Math.random() * 100 + "vh";
+  text.style.opacity = "0.15";
+  text.style.fontSize = (Math.random() * 20 + 15) + "px";
+  text.style.color = "#ff4d6d";
+  text.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+  text.style.pointerEvents = "none";
+
+  document.body.appendChild(text);
+}
+</script>
+
+</body>
+</html>
